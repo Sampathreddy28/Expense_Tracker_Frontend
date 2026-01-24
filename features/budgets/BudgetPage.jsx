@@ -4,7 +4,7 @@ import {BUDGETS_BASE_ENDPOINT,
   BUDGETS_ALERTS_ENDPOINT,securedFetch} from "../../api/api";
 export default function BudgetPage() {
   const [budgets, setBudgets] = useState([]);
-  const [alert, setAlert] = useState("");
+  const [alert, setAlert] = useState(null);
 
   useEffect(() => {
     loadBudgets();
@@ -19,14 +19,21 @@ export default function BudgetPage() {
     }
   };
 
-  const checkAlerts = async () => {
-    try {
-      const msg = await securedFetch(BUDGETS_ALERTS_ENDPOINT);
-      setAlert(msg);
-    } catch (err) {
-      setAlert(err.message);
-    }
-  };
+ 
+
+const checkAlerts = async () => {
+  try {
+    const res = await securedFetch(BUDGETS_ALERTS_ENDPOINT);
+    setAlert(res); // { status, message }
+  } catch (err) {
+    setAlert({
+      status: "ERROR",
+      message: "Failed to check budget alerts",
+    });
+  }
+};
+
+
 
   return (
     <div>
@@ -44,7 +51,7 @@ export default function BudgetPage() {
         Check Budget Alerts
       </button>
 
-      {alert && <p>{alert}</p>}
+{alert && <p>{alert.message}</p>}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { securedFetch } from "../../api/api";
+import "./AddTransaction.css";
 
 const AddTransaction = ({ onAdded }) => {
   const [categories, setCategories] = useState([]);
@@ -34,6 +35,22 @@ const AddTransaction = ({ onAdded }) => {
 
     onAdded();
   };
+const submitTransaction = async () => {
+  try {
+    const res = await securedFetch("/api/transactions", {
+      method: "POST",
+      body: JSON.stringify(formData),
+    });
+
+    if (res.status === "ALERT") {
+      setAlert(res.message);
+    }
+
+    refreshTransactions();
+  } catch (err) {
+    alert("Failed to add transaction");
+  }
+};
 
   return (
     <div className="component-card">

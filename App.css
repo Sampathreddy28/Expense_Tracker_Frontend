@@ -1,289 +1,355 @@
-/* ================= RESET ================= */
+/* ===============================
+   GLOBAL THEME
+================================ */
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
 }
 
 body {
-  background: #f4f6f9;
-  color: #333;
+  background: #f1f5f9;
+  color: #0f172a;
 }
 
-/* ================= APP LAYOUT ================= */
-.app-main {
+/* ===============================
+   MAIN LAYOUT (Sidebar + Content)
+================================ */
+.app-layout {
+  display: flex;
   min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 230px;
+  background: #0f172a;
+  color: white;
   padding: 20px;
-}
-
-/* ================= AUTH ================= */
-.auth-container {
-  min-height: 100vh;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  flex-direction: column;
 }
 
-.auth-container > div {
-  background: #fff;
-  padding: 28px;
+.sidebar h3 {
+  font-size: 18px;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+/* Sidebar Links */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin-bottom: 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 12px;
   border-radius: 10px;
-  width: 360px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: 0.2s;
 }
 
-/* ================= DASHBOARD ================= */
-.dashboard-container {
-  max-width: 1200px;
-  margin: auto;
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
-/* ================= HEADER ================= */
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #1e293b;
-  color: #fff;
-  padding: 14px 20px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-
-.dashboard-header h2 {
-  font-size: 20px;
-}
-
-.dashboard-header button {
-  background: #ef4444;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  color: #fff;
-  cursor: pointer;
+.sidebar a.active {
+  background: #2563eb;
+  color: white;
   font-weight: 600;
 }
 
-.dashboard-header button:hover {
+/* ===============================
+   TOP NAVBAR
+================================ */
+.navbar {
+  height: 60px;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge-admin {
+  background: #f97316;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Logout button */
+.logout-btn {
   background: #dc2626;
-}
-
-/* ================= CARD ================= */
-.component-card {
-  background: #fff;
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-  margin-bottom: 20px;
-}
-
-.component-card h3 {
-  margin-bottom: 12px;
-  color: #1f2937;
-}
-
-/* ================= BUTTONS ================= */
-button {
-  background: #2563eb;
-  color: #fff;
   border: none;
-  padding: 8px 12px;
-  border-radius: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* ===============================
+   PAGE CONTENT AREA
+================================ */
+.page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  padding: 20px;
+}
+
+/* ===============================
+   CARDS / COMPONENT WRAPPER
+================================ */
+.component-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Card headings */
+.component-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.component-card h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+button {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
 }
 
 button:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
   background: #1d4ed8;
 }
 
-button:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
+.btn-secondary {
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
-/* ================= FORMS ================= */
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-success {
+  background: #16a34a;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #15803d;
+}
+
+/* ===============================
+   FORMS
+================================ */
 input,
 select {
   width: 100%;
-  padding: 8px;
-  margin-bottom: 10px;
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
 input:focus,
 select:focus {
-  outline: none;
   border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
 }
 
-/* ================= TABLE ================= */
+/* ===============================
+   TABLES (Admin Transactions)
+================================ */
 .transaction-table {
   width: 100%;
   border-collapse: collapse;
-}
-
-.transaction-table th,
-.transaction-table td {
-  padding: 10px;
-  border-bottom: 1px solid #e5e7eb;
-  text-align: left;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .transaction-table th {
-  background: #f1f5f9;
-  font-weight: 600;
+  background: #0f172a;
+  color: white;
+  text-align: left;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.transaction-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
 }
 
 .transaction-table tr:hover {
-  background: #f9fafb;
+  background: #f8fafc;
 }
 
-/* ================= GRID ================= */
-.grid-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-/* ================= ADMIN ================= */
-.admin-badge {
-  color: #ef4444;
-  font-weight: bold;
-  margin-left: 8px;
-}
-
-.admin-panel {
-  border: 2px dashed #ef4444;
-}
-
-/* ================= ERRORS ================= */
-.error {
-  color: #dc2626;
-  background: #fee2e2;
-  padding: 8px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-}
-
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-  .dashboard-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .dashboard-header h2 {
-    font-size: 18px;
-  }
-}
-.app-layout {
-  display: flex;
-  height: 100vh;
-}
-
-.main-content {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-  background: #f4f6fa;
-}
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 220px;
-  background: #1a202c;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  padding: 10px;
-  transition: width 0.3s;
-}
-
-.sidebar.collapsed {
-  width: 60px;
-}
-
-.nav-item {
-  display: flex;
-  gap: 10px;
-  padding: 10px;
-  color: white;
-  text-decoration: none;
-  align-items: center;
-}
-
-.nav-item span {
-  white-space: nowrap;
-}
-
-.sidebar.collapsed span {
-  display: none;
-}
-
-.nav-item:hover {
-  background: #2d3748;
-}
-
-.menu-btn {
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-
-.content {
-  flex: 1;
-  padding: 20px;
-}
-
-@media (max-width: 768px) {
-  .sidebar {
-    position: fixed;
-    z-index: 100;
-    height: 100vh;
-  }
-}
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.modal {
-  background: white;
-  padding: 20px;
-  width: 400px;
-  border-radius: 8px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
+/* ===============================
+   FILTERS BAR (Admin)
+================================ */
 .filters {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 10px;
-  margin-bottom: 10px;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
+/* ===============================
+   STATS (Admin Income/Expense)
+================================ */
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.stats .card {
+  flex: 1;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+}
+
+.stats .income {
+  background: #16a34a;
+}
+
+.stats .expense {
+  background: #dc2626;
+}
+
+/* ===============================
+   PAGINATION
+================================ */
 .pagination {
-  margin-top: 10px;
+  margin-top: 15px;
   display: flex;
   justify-content: center;
   gap: 10px;
+  align-items: center;
+}
+
+.pagination button {
+  background: #2563eb;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+.pagination button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   EXPORT BUTTONS (CSV / PDF)
+================================ */
+.export-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0f172a;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+  text-decoration: none;
+}
+
+.export-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+.export-btn svg {
+  width: 18px;
+  height: 18px;
 }

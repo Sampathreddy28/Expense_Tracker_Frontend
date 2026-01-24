@@ -235,6 +235,26 @@ const AdminDashboard = () => {
           <button style={{ marginLeft: "10px" }}>Export PDF</button>
         </a>
       </div>
+      <div className="export-actions">
+  <a
+    href="/api/reports/transactions/csv"
+    target="_blank"
+    rel="noreferrer"
+    className="export-btn csv"
+  >
+    📄 CSV
+  </a>
+
+  <a
+    href="/api/reports/transactions/pdf"
+    target="_blank"
+    rel="noreferrer"
+    className="export-btn pdf"
+  >
+    📕 PDF
+  </a>
+</div>
+
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { securedFetch } from "../../api/api";
+import "./EditTransactionModal.css";
 
 const EditTransactionModal = ({ open, transaction, onClose, onUpdated }) => {
   const [categories, setCategories] = useState([]);
@@ -58,8 +59,9 @@ const EditTransactionModal = ({ open, transaction, onClose, onUpdated }) => {
   };
 
   return (
-    <div className="modal-backdrop">
-      <div className="modal">
+   <div className="modal-backdrop" onClick={onClose}>
+  <div className="modal" onClick={(e) => e.stopPropagation()}>
+
         <h3>Edit Transaction</h3>
 
         <input

@@ -1,13 +1,25 @@
-import { saveAs } from 'file-saver';
-import api from '../api/axios'; // ✅ IMPORTANT
+import { saveAs } from "file-saver";
+import api from "../api/axios";
+import { FaFilePdf, FaFileCsv, FaFileExcel } from "react-icons/fa";
+import "./ReportsPage.css";
 
-import {REPORTS_PDF_ENDPOINT} from '../api/api';
+import {
+  REPORTS_PDF_ENDPOINT,
+  REPORTS_CSV_ENDPOINT,
+  REPORTS_EXCEL_ENDPOINT,
+} from "../api/api";
+
 export default function ReportsPage() {
-
   const download = async (type) => {
+    let endpoint;
+
+    if (type === "pdf") endpoint = REPORTS_PDF_ENDPOINT;
+    if (type === "csv") endpoint = REPORTS_CSV_ENDPOINT;
+    if (type === "excel") endpoint = REPORTS_EXCEL_ENDPOINT;
+
     try {
-      const res = await api.get(REPORTS_PDF_ENDPOINT, {
-        responseType: 'blob' // ✅ REQUIRED
+      const res = await api.get(endpoint, {
+        responseType: "blob",
       });
 
       saveAs(res.data, `transactions.${type}`);
@@ -17,29 +29,25 @@ export default function ReportsPage() {
   };
 
   return (
-    <div>
-      <h2 className="text-xl font-bold mb-4">Reports</h2>
+    <div className="reports-card">
+      <h2 className="reports-title">📄 Reports</h2>
 
-      <button
-        onClick={() => download('pdf')}
-        className="bg-blue-500 text-white px-4 py-2 rounded mr-2"
-      >
-        Download PDF
-      </button>
+      <div className="reports-buttons">
+        <button className="report-btn pdf" onClick={() => download("pdf")}>
+          <FaFilePdf className="report-icon" />
+          Download PDF
+        </button>
 
-      <button
-        onClick={() => download('csv')}
-        className="bg-green-500 text-white px-4 py-2 rounded mr-2"
-      >
-        Download CSV
-      </button>
+        <button className="report-btn csv" onClick={() => download("csv")}>
+          <FaFileCsv className="report-icon" />
+          Download CSV
+        </button>
 
-      <button
-        onClick={() => download('excel')}
-        className="bg-yellow-500 text-white px-4 py-2 rounded"
-      >
-        Download Excel
-      </button>
+        <button className="report-btn excel" onClick={() => download("excel")}>
+          <FaFileExcel className="report-icon" />
+          Download Excel
+        </button>
+      </div>
     </div>
   );
 }

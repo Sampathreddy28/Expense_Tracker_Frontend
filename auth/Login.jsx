@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import "./Login.css";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -20,18 +21,12 @@ const Login = () => {
 
       const data = await res.json();
 
-      // ✅ STORE TOKEN (CORRECT KEY)
-localStorage.setItem("token", data.token);
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("username", data.username);
 
-// OPTIONAL
-localStorage.setItem("username", data.username);
+      const role = data.authorities?.[0]?.authority;
+      localStorage.setItem("role", role);
 
-// ✅ STORE ROLE
-const role = data.authorities?.[0]?.authority;
-localStorage.setItem("role", role);
-
-
-      // ✅ ROLE-BASED REDIRECT
       if (role === "ROLE_ADMIN") {
         navigate("/admin/dashboard", { replace: true });
       } else {
@@ -44,31 +39,32 @@ localStorage.setItem("role", role);
   };
 
   return (
-    <form onSubmit={handleLogin} style={{ maxWidth: 400, margin: "auto" }}>
-      <h2>Login</h2>
+    <div className="login-container">
+      <form onSubmit={handleLogin} className="login-card">
+        <h2>Login</h2>
 
-      <input
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-        placeholder="Username"
-        required
-      />
+        <input
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+          placeholder="Username"
+          required
+        />
 
-      <input
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        placeholder="Password"
-        required
-      />
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Password"
+          required
+        />
 
-      <button type="submit">Login</button>
+        <button type="submit">Login</button>
 
-      <p>
-        Don&apos;t have an account?{" "}
-        <Link to="/register">Register</Link>
-      </p>
-    </form>
+        <p>
+          Don&apos;t have an account? <Link to="/register">Register</Link>
+        </p>
+      </form>
+    </div>
   );
 };
 

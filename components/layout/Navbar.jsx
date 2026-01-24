@@ -1,23 +1,14 @@
+import "./Navbar.css";
+
 const Navbar = ({ isAdmin, onLogout }) => {
   return (
-    <nav
-      style={{
-        height: "60px",
-        background: "#1e293b",
-        color: "white",
-        display: "flex",
-        alignItems: "center",
-        padding: "0 20px",
-      }}
-    >
-      <h2>Dashboard</h2>
+    <nav className="navbar">
+      <h2 className="navbar-title">Dashboard</h2>
 
-      <div style={{ marginLeft: "auto" }}>
-        {isAdmin && <span style={{ marginRight: "15px" }}>Admin</span>}
-        <button
-          onClick={onLogout}
-          style={{ background: "red", color: "white" }}
-        >
+      <div className="navbar-right">
+        {isAdmin && <span className="navbar-role">Admin</span>}
+
+        <button className="logout-btn" onClick={onLogout}>
           Logout
         </button>
       </div>

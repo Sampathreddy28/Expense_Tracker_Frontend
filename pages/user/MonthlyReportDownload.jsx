@@ -1,4 +1,5 @@
 import { API_BASE_URL } from "../../api/api";
+import "./MonthlyReportDownload.css";
 
 export default function MonthlyReportDownload() {
   const downloadPdf = async () => {
@@ -36,17 +37,7 @@ export default function MonthlyReportDownload() {
   };
 
   return (
-    <button
-      onClick={downloadPdf}
-      style={{
-        padding: "10px 16px",
-        background: "#2563eb",
-        color: "white",
-        borderRadius: "6px",
-        border: "none",
-        cursor: "pointer"
-      }}
-    >
+    <button onClick={downloadPdf} className="download-report-btn">
       📊 Download Monthly Report (PDF)
     </button>
   );

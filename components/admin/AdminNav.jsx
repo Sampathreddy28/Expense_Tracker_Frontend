@@ -1,12 +1,13 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+import "./AdminNav.css";
 
 const AdminNav = () => (
   <nav className="admin-nav">
-    <Link to="/admin">Dashboard</Link>
-    <Link to="/admin/analytics">Analytics</Link>
-    <Link to="/admin/users">Users</Link>
-    <Link to="/admin/categories">Categories</Link>
-    <Link to="/admin/transactions">Transactions</Link>
+    <NavLink to="/admin">Dashboard</NavLink>
+    <NavLink to="/admin/analytics">Analytics</NavLink>
+    <NavLink to="/admin/users">Users</NavLink>
+    <NavLink to="/admin/categories">Categories</NavLink>
+    <NavLink to="/admin/transactions">Transactions</NavLink>
   </nav>
 );
 

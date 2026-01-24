@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { securedFetch } from "../../api/api";
+import "./InsightsPage.css";
 
 export default function InsightsPage() {
   const [insights, setInsights] = useState([]);
@@ -18,14 +19,20 @@ export default function InsightsPage() {
   };
 
   return (
-    <div>
-      <h2>Spending Insights</h2>
+    <div className="insights-card">
+      <h2 className="insights-title">Spending Insights</h2>
 
-      <ul>
-        {insights.map((i, idx) => (
-          <li key={idx}>{i}</li>
-        ))}
-      </ul>
+      {insights.length === 0 ? (
+        <p className="insights-empty">No insights available yet.</p>
+      ) : (
+        <ul className="insights-list">
+          {insights.map((i, idx) => (
+            <li className="insights-item" key={idx}>
+              ✅ {i}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

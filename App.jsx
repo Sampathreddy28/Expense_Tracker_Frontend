@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 /* AUTH */
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-
+import "./pages/user/Dashboard.css";
 /* LAYOUTS */
 import UserLayout from "./components/layout/UserLayout";
 import AdminLayout from "./components/layout/AdminLayout";

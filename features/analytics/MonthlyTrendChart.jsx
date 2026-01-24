@@ -7,10 +7,13 @@ import {
   ResponsiveContainer,
   CartesianGrid
 } from "recharts";
+import "./MonthlyTrendChart.css";
 
 export default function MonthlyTrendChart({ data }) {
   return (
     <div className="component-card">
+      <div className="chart-box">
+ 
       <h3>Monthly Spending Trend</h3>
 
       <ResponsiveContainer width="100%" height={300}>
@@ -27,6 +30,7 @@ export default function MonthlyTrendChart({ data }) {
           />
         </LineChart>
       </ResponsiveContainer>
+      </div>
     </div>
   );
 }

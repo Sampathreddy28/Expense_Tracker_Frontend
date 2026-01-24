@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL } from "../../api/api";
+import "./SpendingInsights.css";
 
 export default function SpendingInsights() {
   const [insights, setInsights] = useState([]);
@@ -40,27 +41,18 @@ export default function SpendingInsights() {
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
-    <div style={{ marginTop: "20px" }}>
-      <h2>🧠 AI Spending Insights</h2>
+  <div className="insights-wrapper">
+    <h2 className="insights-title">🧠 AI Spending Insights</h2>
 
-      {insights.length === 0 && (
-        <p>No insights available yet.</p>
-      )}
+    {insights.length === 0 && (
+      <p className="insights-empty">No insights available yet.</p>
+    )}
 
-      {insights.map((text, i) => (
-        <div
-          key={i}
-          style={{
-            background: "#f9fafb",
-            borderLeft: "5px solid #2563eb",
-            padding: "12px",
-            marginBottom: "10px",
-            borderRadius: "6px"
-          }}
-        >
-          {text}
-        </div>
-      ))}
-    </div>
-  );
+    {insights.map((text, i) => (
+      <div key={i} className="insight-card">
+        {text}
+      </div>
+    ))}
+  </div>
+);
 }

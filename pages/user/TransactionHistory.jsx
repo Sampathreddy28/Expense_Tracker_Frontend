@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { securedFetch } from "../../api/api";
 import EditTransactionModal from "./EditTransactionModal";
 import ReportsPage from "../../components/PDFReportGenerator";
+import "./TransactionHistory.css";
 
 
 const TransactionHistory = ({ refreshTrigger }) => {
@@ -72,23 +73,52 @@ useEffect(() => {
 
       {/* 🔍 FILTERS */}
       <div className="filters">
-        <input
-          name="search"
-          placeholder="Search description"
-          onChange={handleFilterChange}
-        />
+  <input
+    type="text"
+    name="search"
+    placeholder="Search description"
+    value={filters.search}
+    onChange={handleFilterChange}
+  />
 
-        <select name="type" onChange={handleFilterChange}>
-          <option value="">All</option>
-          <option value="EXPENSE">Expense</option>
-          <option value="INCOME">Income</option>
-        </select>
+  <select name="type" value={filters.type} onChange={handleFilterChange}>
+    <option value="">All Types</option>
+    <option value="INCOME">Income</option>
+    <option value="EXPENSE">Expense</option>
+  </select>
 
-        <input type="date" name="startDate" onChange={handleFilterChange} />
-        <input type="date" name="endDate" onChange={handleFilterChange} />
+  <select
+    name="categoryId"
+    value={filters.categoryId}
+    onChange={handleFilterChange}
+  >
+    <option value="">All Categories</option>
+    {categories.map((c) => (
+      <option key={c.id} value={c.id}>
+        {c.name}
+      </option>
+    ))}
+  </select>
 
-        <button onClick={fetchData}>Apply</button>
-      </div>
+  <input
+    type="date"
+    name="startDate"
+    value={filters.startDate}
+    onChange={handleFilterChange}
+  />
+
+  <input
+    type="date"
+    name="endDate"
+    value={filters.endDate}
+    onChange={handleFilterChange}
+  />
+
+  <button onClick={fetchData}>Apply</button>
+  <button onClick={resetFilters} className="reset-btn">
+    Reset
+  </button>
+</div>
 
       {/* 📄 TABLE */}
       <table className="transaction-table">
@@ -197,10 +227,12 @@ useEffect(() => {
     Reset
   </button>
 </div>
-    <div>
-<ReportsPage />
-      
-    </div>
+   <div className="reports-box">
+  <p className="reports-title">Reports</p>
+  <ReportsPage />
+</div>
+
+   
     </div>
   );
 };

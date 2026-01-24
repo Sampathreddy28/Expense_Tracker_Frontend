@@ -1,6 +1,7 @@
 import { Outlet, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
+import "./Layout.css";
 
 const AdminLayout = () => {
   const navigate = useNavigate();
@@ -11,12 +12,12 @@ const AdminLayout = () => {
   };
 
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="layout">
       <Navbar isAdmin onLogout={handleLogout} />
 
-      <div style={{ display: "flex", flex: 1 }}>
+      <div className="layout-body">
         <Sidebar />
-        <main style={{ flex: 1, padding: "20px" }}>
+        <main className="layout-content">
           <Outlet />
         </main>
       </div>

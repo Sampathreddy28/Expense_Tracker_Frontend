@@ -5,8 +5,12 @@ import TransactionHistory from "../../pages/user/TransactionHistory";
 import BudgetPage from "../../features/budgets/BudgetPage";
 import AnalyticsPage from "../../features/analytics/AnalyticsPage";
 import InsightsPage from "../../features/insights/InsightsPage";
-import DownloadReportButton from "../../components/DownloadReportButton";
-
+import AlertSettings from "./AlertSettings";
+import "./Dashboard.css";
+import MonthlySummary from "./MonthlySummary";
+import MonthlyReportDownload from "./MonthlyReportDownload";
+import MonthlyTrendChart from "./MonthlyTrendChart";
+import SpendingInsights from "./SpendingInsights";
 
 function Dashboard() {
   if (!localStorage.getItem("token")) {
@@ -31,20 +35,25 @@ function Dashboard() {
 
   return (
     <>
-      <div className="component-card">
-        <h3>Current Balance</h3>
-        <h1>{balance}</h1>
-      </div>
+    
+  <div className="dashboard-container">
+    <div className="component-card">
+      <h3>Current Balance</h3>
+      <h1>{balance}</h1>
+    </div>
 
-      <AddTransaction onAdded={triggerRefresh} />
+    <AddTransaction onAdded={triggerRefresh} />
+    <TransactionHistory refreshTrigger={refreshTrigger} />
+    <BudgetPage />
+    <AnalyticsPage />
+    <InsightsPage />
+    <AlertSettings />
+   <MonthlyReportDownload />
+   <MonthlyTrendChart />
+   <SpendingInsights />
+  </div>
 
-      <TransactionHistory refreshTrigger={refreshTrigger} />
-      <DownloadReportButton />
 
-       <BudgetPage />
-      <AnalyticsPage />
-      <InsightsPage />
-      
     </>
   );
 }

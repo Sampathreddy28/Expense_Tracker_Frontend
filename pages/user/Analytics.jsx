@@ -39,20 +39,19 @@ const Analytics = () => {
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Analytics</h2>
+  <div className="page-wrapper">
+    <h2 className="page-title">Analytics</h2>
 
-      <div style={{ marginBottom: "40px" }}>
-        <h3>Expenses by Category</h3>
-        <CategoryPieChart data={categoryData} />
-      </div>
-
-      <div>
-        <h3>Monthly Expenses</h3>
-        <MonthlyBarChart data={monthlyData} />
-      </div>
+    <div className="analytics-section">
+      <h3 className="section-title">Expenses by Category</h3>
+      <CategoryPieChart data={categoryData} />
     </div>
-  );
-};
 
+    <div className="analytics-section">
+      <h3 className="section-title">Monthly Expenses</h3>
+      <MonthlyBarChart data={monthlyData} />
+    </div>
+  </div>
+);
+};
 export default Analytics;

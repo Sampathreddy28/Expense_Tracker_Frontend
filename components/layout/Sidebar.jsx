@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import "./Sidebar.css";
 
 const Sidebar = () => {
   const role = localStorage.getItem("role");
@@ -20,28 +21,19 @@ const Sidebar = () => {
   const menu = role === "ROLE_ADMIN" ? adminMenu : userMenu;
 
   return (
-    <aside
-      style={{
-        width: "220px",
-        padding: "1rem",
-        borderRight: "1px solid #ddd",
-        background: "#f8fafc",
-      }}
-    >
-      <h3 style={{ marginBottom: "1rem" }}>
+    <aside className="sidebar">
+      <h3 className="sidebar-title">
         {role === "ROLE_ADMIN" ? "Admin Panel" : "Expense Tracker"}
       </h3>
 
-      <ul style={{ listStyle: "none", padding: 0 }}>
+      <ul className="sidebar-menu">
         {menu.map((item) => (
-          <li key={item.path} style={{ marginBottom: "10px" }}>
+          <li key={item.path}>
             <NavLink
               to={item.path}
-              style={({ isActive }) => ({
-                textDecoration: "none",
-                fontWeight: isActive ? "bold" : "normal",
-                color: isActive ? "#2563eb" : "#111",
-              })}
+              className={({ isActive }) =>
+                isActive ? "sidebar-link active" : "sidebar-link"
+              }
             >
               {item.label}
             </NavLink>

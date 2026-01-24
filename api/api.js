@@ -19,10 +19,7 @@ export const CATEGORY_BASE_ENDPOINT = "/api/categories";
 export const BUDGETS_BASE_ENDPOINT = "/api/budgets";
 export const BUDGETS_ALERTS_ENDPOINT = "/api/budgets/alerts";
 
-// ================= REPORTS =================
-export const REPORTS_PDF_ENDPOINT = "/api/reports/transactions/pdf";
 
-// ================= ADMIN =================
 
 // ================= LOGOUT =================
 export function forceLogout() {
@@ -139,7 +136,7 @@ export const fetchAdminCategoryAnalytics = (username, start, end) =>
 
 /* USER ANALYTICS */
 export const USER_MONTHLY_TREND =
-  `${API_BASE_URL}/api/analytics/user/monthly-trend`;
+  `${API_BASE_URL}/api/analytics/monthly-trend`;
 
 
 
@@ -183,8 +180,19 @@ export const fetchGlobalCategoryAnalytics = async () => {
   return securedFetch("/api/admin/analytics/category-distribution");
 };
 
+// ================= ADMIN FORCE LOGOUT =================
+export const ADMIN_FORCE_LOGOUT = (username) =>
+  securedFetch(`/api/admin/users/${username}/force-logout`, {
+    method: "POST"
+  });
 
-export const ADMIN_UNBLOCK_USER = (id) =>
+
+  export const ADMIN_UNBLOCK_USER = (id) =>
   securedFetch(`/api/admin/users/${id}/unblock`, {
     method: "PUT"
   });
+
+
+  export const REPORTS_PDF_ENDPOINT = "/api/reports/transactions/pdf";
+export const REPORTS_CSV_ENDPOINT = "/api/reports/transactions/csv";
+export const REPORTS_EXCEL_ENDPOINT = "/api/reports/transactions/excel";

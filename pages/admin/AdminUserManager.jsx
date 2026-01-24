@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import {
   securedFetch,
   ADMIN_PROMOTE_USER,
-  ADMIN_BLOCK_USER
+  ADMIN_BLOCK_USER,
+  ADMIN_UNBLOCK_USER,
+  ADMIN_FORCE_LOGOUT
 } from "../../api/api";
 
 const AdminUserManager = () => {
@@ -37,6 +39,16 @@ const AdminUserManager = () => {
     loadUsers();
   };
 
+  const unblockUser = async (id) => {
+    await ADMIN_UNBLOCK_USER(id);
+    loadUsers();
+  };
+const forceLogout = async (username) => {
+  await ADMIN_FORCE_LOGOUT(username);
+  alert("User force logged out");
+};
+
+
   if (loading) return <p>Loading users...</p>;
   if (error) return <p style={{ color: "red" }}>{error}</p>;
 
@@ -55,34 +67,56 @@ const AdminUserManager = () => {
         </thead>
 
         <tbody>
-          {users.map(user => (
-            <tr key={user.id}>
-              <td>{user.id}</td>
-              <td>{user.username}</td>
-              <td>
-                {user.roles?.map(r => r.name || r).join(", ")}
-              </td>
-              <td>
-                <button
-                  onClick={() => promoteUser(user.id)}
-                  disabled={user.roles?.some(r => r.name === "ROLE_ADMIN" || r === "ROLE_ADMIN")}
-                >
-                  Promote
-                </button>
+          {users.map(user => {
+            const isAdmin = user.roles?.some(
+              r => r.name === "ROLE_ADMIN" || r === "ROLE_ADMIN"
+            );
 
-                <button
-                  onClick={() => blockUser(user.id)}
-                  style={{ marginLeft: 8, color: "red" }}
-                >
-                  Block
-                </button>
-                <button onClick={() => blockUser(user.id)}>Block</button>
-<button onClick={() => unblockUser(user.id)}>Unblock</button>
-<button onClick={() => forceLogout(user.id)}>Force Logout</button>
+            return (
+              <tr key={user.id}>
+                <td>{user.id}</td>
+                <td>{user.username}</td>
+                <td>{user.roles?.map(r => r.name || r).join(", ")}</td>
 
-              </td>
-            </tr>
-          ))}
+                <td>
+                  {/* Promote */}
+                  <button
+                    onClick={() => promoteUser(user.id)}
+                    disabled={isAdmin}
+                  >
+                    Promote
+                  </button>
+
+                  {/* Block / Unblock (NON ADMINS ONLY) */}
+                  {!isAdmin && (
+                    user.enabled ? (
+                      <button
+                        onClick={() => blockUser(user.id)}
+                        style={{ marginLeft: 8, color: "red" }}
+                      >
+                        Block
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => unblockUser(user.id)}
+                        style={{ marginLeft: 8, color: "green" }}
+                      >
+                        Unblock
+                      </button>
+                    )
+                  )}
+
+                  {/* Force Logout */}
+                  <button
+                    onClick={() => forceLogout(user.username)}
+                    style={{ marginLeft: 8 }}
+                  >
+                    Force Logout
+                  </button>
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

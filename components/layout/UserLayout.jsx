@@ -2,6 +2,7 @@ import { Outlet, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 import { forceLogout } from "../../api/api";
+import "./Layout.css";
 
 const UserLayout = () => {
   const navigate = useNavigate();
@@ -12,12 +13,13 @@ const UserLayout = () => {
   };
 
   return (
-    <div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="layout">
       <Navbar onLogout={handleLogout} />
 
-      <div style={{ display: "flex", flex: 1 }}>
+      <div className="layout-body">
         <Sidebar />
-        <main style={{ flex: 1, padding: "20px", overflowY: "auto" }}>
+
+        <main className="layout-content">
           <Outlet />
         </main>
       </div>
